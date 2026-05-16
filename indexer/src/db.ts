@@ -24,6 +24,7 @@ export interface Attestation {
   tx_hash: string;
   block_number: number;
   metadata_json: string | null; // JSON string fetched from IPFS
+  ref_uid: string | null;       // EAS refUID — links to a prior attestation this one corrects/extends
 }
 
 export interface Community {
@@ -80,6 +81,16 @@ function runMigrations(db: Database.Database): void {
       ON attestations(schema_type);
     CREATE INDEX IF NOT EXISTS idx_attestations_timestamp
       ON attestations(timestamp);
+  `);
+
+  // Add ref_uid column if it doesn't already exist (idempotent migration)
+  const cols = (db.prepare("PRAGMA table_info(attestations)") as any).all() as Array<{ name: string }>;
+  if (!cols.some((c) => c.name === "ref_uid")) {
+    db.exec("ALTER TABLE attestations ADD COLUMN ref_uid TEXT");
+  }
+  db.exec(`
+    CREATE INDEX IF NOT EXISTS idx_attestations_ref_uid
+      ON attestations(ref_uid);
 
     CREATE TABLE IF NOT EXISTS communities (
       entity_id          TEXT PRIMARY KEY,
@@ -103,10 +114,13 @@ function runMigrations(db: Database.Database): void {
 const insertAttestation = (db: Database.Database) =>
   db.prepare<Attestation>(`
     INSERT OR IGNORE INTO attestations
-      (uid, schema_type, entity_id, ref_cid, timestamp, attested_by, tx_hash, block_number, metadata_json)
+      (uid, schema_type, entity_id, ref_cid, timestamp, attested_by, tx_hash, block_number, metadata_json, ref_uid)
     VALUES
-      (@uid, @schema_type, @entity_id, @ref_cid, @timestamp, @attested_by, @tx_hash, @block_number, @metadata_json)
+      (@uid, @schema_type, @entity_id, @ref_cid, @timestamp, @attested_by, @tx_hash, @block_number, @metadata_json, @ref_uid)
   `);
+
+const updateRefUid = (db: Database.Database) =>
+  db.prepare("UPDATE attestations SET ref_uid = ? WHERE uid = ? AND (ref_uid IS NULL OR ref_uid = '')");
 
 const upsertCommunity = (db: Database.Database) =>
   db.prepare(`
@@ -151,6 +165,15 @@ export function getAttestation(uid: string): Attestation | undefined {
   const db = getDb();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return (db.prepare("SELECT * FROM attestations WHERE uid = ?") as any).get(uid) as Attestation | undefined;
+}
+
+/** Find attestations that reference (correct/extend) the given attestation UID. */
+export function getCorrections(uid: string): Attestation[] {
+  const db = getDb();
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  return (db.prepare(
+    "SELECT * FROM attestations WHERE ref_uid = ? ORDER BY timestamp ASC"
+  ) as any).all(uid) as Attestation[];
 }
 
 export function getAttestationsByEntity(

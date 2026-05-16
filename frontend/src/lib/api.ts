@@ -30,11 +30,22 @@ export interface Attestation {
   schema_type: "activity" | "governance";
   entity_id: string;
   ref_cid: string;
+  ref_uid?: string | null;
   timestamp: number;
   attested_by: string;
   tx_hash: string;
   block_number: number;
-  metadata_json: string | null;
+  metadata: any | null;
+  corrects?: AttestationChainEntry | null;
+  corrected_by?: AttestationChainEntry[];
+}
+
+export interface AttestationChainEntry {
+  uid: string;
+  timestamp: number;
+  entity_id: string;
+  schema_type: "activity" | "governance";
+  metadata: any | null;
 }
 
 export interface PaginatedResponse<T> {

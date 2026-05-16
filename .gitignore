@@ -5,3 +5,11 @@ data/
 .env
 .env.local
 .env.*.local
+
+# OS files
+.DS_Store
+**/.DS_Store
+
+# Local PM2 launch scripts (contain env-specific paths)
+frontend/start.sh
+indexer/start.sh

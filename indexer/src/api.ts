@@ -19,6 +19,7 @@ import {
   getAttestation,
   getAttestationsByEntity,
   countAttestationsByEntity,
+  getCorrections,
   getMeta,
 } from "./db.js";
 import { config } from "./config.js";
@@ -40,6 +41,10 @@ function ok(res: Response, data: unknown, meta?: Record<string, unknown>): void 
 
 function notFound(res: Response, message = "Not found"): void {
   res.status(404).json({ ok: false, error: message });
+}
+
+function safeJSON(s: string): unknown {
+  try { return JSON.parse(s); } catch { return null; }
 }
 
 // ─── App factory ──────────────────────────────────────────────────────────
@@ -107,7 +112,10 @@ export function createApp(): express.Express {
     const community = getCommunity(entityId);
     if (!community) return notFound(res, `Community '${entityId}' not found`);
 
-    const items = getAttestationsByEntity(entityId, "activity", limit, offset);
+    const items = getAttestationsByEntity(entityId, "activity", limit, offset).map((att) => ({
+      ...att,
+      metadata: att.metadata_json ? JSON.parse(att.metadata_json) : null,
+    }));
     const total = countAttestationsByEntity(entityId, "activity");
 
     ok(res, items, {
@@ -168,11 +176,14 @@ export function createApp(): express.Express {
 
   /**
    * GET /api/attestations/:uid
-   * Returns a single attestation by its EAS UID.
+   * Returns a single attestation by its EAS UID, plus its correction chain:
+   *   - corrects:    the parent attestation it references (via ref_uid), if any
+   *   - corrected_by: attestations that reference *this* one (newest first)
    */
   app.get("/api/attestations/:uid", (req: Request<{ uid: string }>, res: Response) => {
-    const attestation = getAttestation(String(req.params.uid));
-    if (!attestation) return notFound(res, `Attestation '${req.params.uid}' not found`);
+    const uid = String(req.params.uid);
+    const attestation = getAttestation(uid);
+    if (!attestation) return notFound(res, `Attestation '${uid}' not found`);
 
     // Parse metadata_json for richer response
     let metadata: unknown = null;
@@ -180,12 +191,29 @@ export function createApp(): express.Express {
       try {
         metadata = JSON.parse(attestation.metadata_json);
       } catch {
-        // ignore — return raw string
         metadata = attestation.metadata_json;
       }
     }
 
-    ok(res, { ...attestation, metadata_json: undefined, metadata });
+    // Chain lookups
+    const parent = attestation.ref_uid ? getAttestation(attestation.ref_uid) : undefined;
+    const children = getCorrections(uid);
+
+    const tidyChild = (a: typeof attestation) => ({
+      uid: a.uid,
+      timestamp: a.timestamp,
+      entity_id: a.entity_id,
+      schema_type: a.schema_type,
+      metadata: a.metadata_json ? safeJSON(a.metadata_json) : null,
+    });
+
+    ok(res, {
+      ...attestation,
+      metadata_json: undefined,
+      metadata,
+      corrects: parent ? tidyChild(parent) : null,
+      corrected_by: children.map(tidyChild),
+    });
   });
 
   // ── 404 catch-all ───────────────────────────────────────────────────────
