@@ -3,7 +3,7 @@
  * Proof of Recognized Use, Evidence-Based Attestation
  *
  * Thin wrapper around KYH pinToIPFS for PRUEBA metadata schemas.
- * Reuses: /root/workspace/code/celo-kyc-gateway/lib/ipfs.ts
+ * Reuses: /home/heenal/workspace/code/celo-kyc-gateway/lib/ipfs.ts
  */
 
 // Copy of pinToIPFS from KYH — identical, just renamed for clarity

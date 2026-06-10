@@ -16,6 +16,7 @@ import cors from "cors";
 import {
   getAllCommunities,
   getCommunity,
+  getCommunityByIdOrSlug,
   getAttestation,
   getAttestationsByEntity,
   countAttestationsByEntity,
@@ -96,7 +97,7 @@ export function createApp(): express.Express {
    */
   app.get("/api/communities/:entityId", (req: Request<{ entityId: string }>, res: Response) => {
     const entityId = String(req.params.entityId);
-    const community = getCommunity(entityId);
+    const community = getCommunityByIdOrSlug(entityId);
     if (!community) return notFound(res, `Community '${entityId}' not found`);
     ok(res, community);
   });
@@ -106,11 +107,12 @@ export function createApp(): express.Express {
    * Returns paginated activity attestations for a community.
    */
   app.get("/api/communities/:entityId/sessions", (req: Request<{ entityId: string }>, res: Response) => {
-    const entityId = String(req.params.entityId);
+    const slug = String(req.params.entityId);
     const { page, limit, offset } = parsePagination(req.query);
 
-    const community = getCommunity(entityId);
-    if (!community) return notFound(res, `Community '${entityId}' not found`);
+    const community = getCommunityByIdOrSlug(slug);
+    if (!community) return notFound(res, `Community '${slug}' not found`);
+    const entityId = community.entity_id; // resolve slug -> on-chain entity_id
 
     const items = getAttestationsByEntity(entityId, "activity", limit, offset).map((att) => ({
       ...att,
@@ -134,11 +136,12 @@ export function createApp(): express.Express {
    * Returns paginated governance attestations for a community.
    */
   app.get("/api/communities/:entityId/decisions", (req: Request<{ entityId: string }>, res: Response) => {
-    const entityId = String(req.params.entityId);
+    const slug = String(req.params.entityId);
     const { page, limit, offset } = parsePagination(req.query);
 
-    const community = getCommunity(entityId);
-    if (!community) return notFound(res, `Community '${entityId}' not found`);
+    const community = getCommunityByIdOrSlug(slug);
+    if (!community) return notFound(res, `Community '${slug}' not found`);
+    const entityId = community.entity_id;
 
     const items = getAttestationsByEntity(entityId, "governance", limit, offset);
     const total = countAttestationsByEntity(entityId, "governance");
@@ -161,7 +164,7 @@ export function createApp(): express.Express {
   app.get("/api/communities/:entityId/stats", (req: Request<{ entityId: string }>, res: Response) => {
     const entityId = String(req.params.entityId);
 
-    const community = getCommunity(entityId);
+    const community = getCommunityByIdOrSlug(entityId);
     if (!community) return notFound(res, `Community '${entityId}' not found`);
 
     ok(res, {

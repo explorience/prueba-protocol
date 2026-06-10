@@ -212,6 +212,27 @@ export function getCommunity(entityId: string): Community | undefined {
   return (db.prepare("SELECT * FROM communities WHERE entity_id = ?") as any).get(entityId) as Community | undefined;
 }
 
+/** Slugify "Sarreya Sport" -> "sarreya-sport". */
+export function slugifyEntityId(s: string): string {
+  return s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")  // drop combining diacritics
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/**
+ * Look up a community by either its raw entity_id ("Sarreya Sport") OR its slug
+ * ("sarreya-sport"). Lets us serve clean URLs while preserving on-chain values.
+ */
+export function getCommunityByIdOrSlug(idOrSlug: string): Community | undefined {
+  const direct = getCommunity(idOrSlug);
+  if (direct) return direct;
+  const needle = slugifyEntityId(idOrSlug);
+  return getAllCommunities().find((c) => slugifyEntityId(c.entity_id) === needle);
+}
+
 // ─── Meta helpers (last_block tracking) ──────────────────────────────────
 
 export function getMeta(key: string): string | undefined {

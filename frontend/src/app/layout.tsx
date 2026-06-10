@@ -3,8 +3,26 @@ import "./globals.css";
 import LanguageToggle from "@/components/LanguageToggle";
 
 export const metadata: Metadata = {
-  title: "Sarreya Sport · PRUEBA",
-  description: "Permanent records of community moments",
+  title: {
+    default: "PRUEBA — proof of community work, kept forever",
+    template: "%s · PRUEBA",
+  },
+  description:
+    "PRUEBA gives communities permanent, verifiable proof of their gatherings, decisions, and impact — using the tools they already have. No wallets, no apps, no English required.",
+  openGraph: {
+    title: "PRUEBA — proof of community work, kept forever",
+    description:
+      "Communities keeping their own story, on a permanent record. First pilot: Sarreya Sport, Hargeisa.",
+    url: "https://pruebaprotocol.org",
+    siteName: "PRUEBA",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "PRUEBA — proof of community work, kept forever",
+    description: "Communities keeping their own story, on a permanent record.",
+  },
+  metadataBase: new URL("https://pruebaprotocol.org"),
 };
 
 export default function RootLayout({
@@ -15,37 +33,62 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&display=swap"
         />
         <link rel="preconnect" href="https://gateway.pinata.cloud" />
-        <link rel="preconnect" href="https://sarreya-site.superbenefit.workers.dev" />
       </head>
       <body className="min-h-screen antialiased">
         <header className="sticky top-0 z-40 bg-[var(--bg)]/95 backdrop-blur border-b border-strong">
-          <div className="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between">
-            <a href="/" className="flex items-center" aria-label="Home">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://sarreya-site.superbenefit.workers.dev/logo.png"
-                alt="Sarreya"
-                width={140}
-                height={45}
-                className="h-9 sm:h-10 w-auto"
-              />
+          <div className="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between gap-4">
+            <a
+              href="/"
+              className="flex items-center gap-2 group"
+              aria-label="PRUEBA home"
+            >
+              <span className="font-display text-2xl sm:text-3xl tracking-tight text-accent group-hover:opacity-80 transition">
+                PRUEBA
+              </span>
+              <span className="hidden sm:inline text-soft text-xs uppercase tracking-widest border-l border-strong pl-2 ml-1">
+                Proof of community work
+              </span>
             </a>
-            <LanguageToggle />
+            <nav className="flex items-center gap-5 text-sm">
+              <a href="/communities" className="text-soft hover:text-accent transition">
+                Communities
+              </a>
+              <a href="/how-it-works" className="text-soft hover:text-accent transition">
+                How it works
+              </a>
+              <a href="/about" className="text-soft hover:text-accent transition">
+                About
+              </a>
+              <LanguageToggle />
+            </nav>
           </div>
         </header>
         <main>{children}</main>
         <footer className="mt-24 py-12 border-t border-strong">
           <div className="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p className="label text-soft">Saved forever · permanent record on Base</p>
-            <p className="label text-soft">made with care</p>
+            <p className="label text-soft">
+              Saved forever · permanent record on Base
+            </p>
+            <p className="label text-soft">
+              <a href="/about" className="hover:text-accent transition">
+                Made by AIFS &amp; SuperBenefit
+              </a>
+            </p>
           </div>
         </footer>
       </body>

@@ -4,7 +4,7 @@ import T from "@/components/T";
 import TechnicalProof from "@/components/TechnicalProof";
 import PhotoGallery from "@/components/PhotoGallery";
 import { CorrectedByBanner, CorrectsNote } from "@/components/CorrectionChain";
-import { activityEmoji, activityGradient, formatDate, photoUrl, bigPhrase } from "@/lib/activity";
+import { activityEmoji, activityGradient, formatDate, photoUrl, bigPhrase, entitySlug } from "@/lib/activity";
 
 export default async function AttestationDetailPage({
   params,
@@ -53,7 +53,7 @@ export default async function AttestationDetailPage({
           )}
 
           <Link
-            href={`/communities/${encodeURIComponent(att.entity_id)}`}
+            href={`/communities/${entitySlug(att.entity_id)}`}
             className="absolute top-5 left-5 sm:top-6 sm:left-6 inline-flex items-center gap-1.5 bg-white/95 backdrop-blur text-black px-4 py-2 rounded-full label hover:bg-cream"
           >
             ← <T>Back</T>
@@ -89,7 +89,7 @@ export default async function AttestationDetailPage({
 
         <div className="text-center mb-14">
           <Link
-            href={`/communities/${encodeURIComponent(att.entity_id)}`}
+            href={`/communities/${entitySlug(att.entity_id)}`}
             className="btn-primary"
           >
             <T>See all our records</T>

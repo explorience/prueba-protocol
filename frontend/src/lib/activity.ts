@@ -139,3 +139,14 @@ export function photoUrl(cid: string): string {
   if (cid.startsWith("http")) return cid;
   return `https://gateway.pinata.cloud/ipfs/${cid}`;
 }
+
+/** Turn an on-chain entity_id ("Sarreya Sport") into a URL-friendly slug. */
+export function entitySlug(entityId: string | undefined): string {
+  if (!entityId) return "";
+  return entityId
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
