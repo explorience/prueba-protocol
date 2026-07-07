@@ -1,12 +1,10 @@
 import { getAttestation } from "@/lib/api";
 import Link from "next/link";
-
-function formatDate(ts: number): string {
-  return new Date(ts * 1000).toLocaleString("en-US", {
-    dateStyle: "long",
-    timeStyle: "short",
-  });
-}
+import T from "@/components/T";
+import TechnicalProof from "@/components/TechnicalProof";
+import PhotoGallery from "@/components/PhotoGallery";
+import { CorrectedByBanner, CorrectsNote } from "@/components/CorrectionChain";
+import { activityEmoji, activityGradient, formatDate, photoUrl, bigPhrase, entitySlug } from "@/lib/activity";
 
 export default async function AttestationDetailPage({
   params,
@@ -18,98 +16,95 @@ export default async function AttestationDetailPage({
     att = await getAttestation(params.uid);
   } catch {
     return (
-      <div className="border border-red-800 rounded-lg p-8 text-center text-red-400">
-        Attestation not found or indexer unavailable.
+      <div className="text-center py-24 max-w-md mx-auto px-5">
+        <div className="text-7xl mb-5">🤔</div>
+        <p className="font-display text-3xl mb-4"><T>Not found.</T></p>
+        <p className="text-soft mb-8"><T>We couldn't find this record.</T></p>
+        <Link href="/" className="btn-primary"><T>Home</T></Link>
       </div>
     );
   }
 
-  const metadata = att.metadata_json ? JSON.parse(att.metadata_json) : null;
+  const metadata: any = att.metadata || {};
+  const photo = metadata.photos?.[0] ? photoUrl(metadata.photos[0]) : null;
+  const type = metadata.type || metadata.activityType || (att.schema_type === "governance" ? "decision" : "session");
+  const phrase = bigPhrase(metadata);
+  const date = formatDate(metadata.date || att.timestamp);
+  const community = metadata.community || att.entity_id;
+  const summary = metadata.summary;
+  const correctedBy = att.corrected_by || [];
+  const corrects = att.corrects;
 
   return (
-    <div className="max-w-3xl">
-      <Link
-        href={`/communities/${att.entity_id}`}
-        className="text-sm text-muted hover:text-[var(--accent)] transition mb-4 inline-block"
-      >
-        &larr; Back to community
-      </Link>
-
-      <h1 className="text-2xl font-bold mb-6">Attestation</h1>
-
-      <div className="space-y-4">
-        <Row label="UID" value={att.uid} mono />
-        <Row
-          label="Type"
-          value={att.schema_type === "activity" ? "Activity Session" : "Governance Decision"}
-        />
-        <Row label="Community" value={att.entity_id} mono />
-        <Row label="Attested by" value={att.attested_by} mono />
-        <Row label="Timestamp" value={formatDate(att.timestamp)} />
-        <Row label="Block" value={att.block_number.toLocaleString()} />
-
-        {/* External links */}
-        <div className="border-t border-[var(--border)] pt-4 space-y-2">
-          <ExtLink
-            label="BaseScan Transaction"
-            href={`https://basescan.org/tx/${att.tx_hash}`}
-          />
-          <ExtLink
-            label="EAS Scan Attestation"
-            href={`https://base.easscan.org/attestation/view/${att.uid}`}
-          />
-          {att.ref_cid && (
-            <ExtLink
-              label="IPFS Metadata"
-              href={`https://gateway.pinata.cloud/ipfs/${att.ref_cid}`}
-            />
+    <article>
+      {/* ── HERO ─────────────────────────────────────────────────────────── */}
+      <section className="relative w-full overflow-hidden bg-[#0a0a0a]">
+        <div className="relative aspect-[5/4] sm:aspect-[16/9] min-h-[460px] sm:min-h-[560px]">
+          {photo ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={photo} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40" />
+            </>
+          ) : (
+            <div className={`absolute inset-0 ${activityGradient(type)} flex items-center justify-center`}>
+              <span className="text-[180px] sm:text-[280px] text-white drop-shadow-2xl">{activityEmoji(type)}</span>
+            </div>
           )}
-        </div>
 
-        {/* Metadata */}
-        {metadata && (
-          <div className="border-t border-[var(--border)] pt-4">
-            <h2 className="font-semibold mb-2">Metadata</h2>
-            <pre className="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 text-sm overflow-x-auto">
-              {JSON.stringify(metadata, null, 2)}
-            </pre>
+          <Link
+            href={`/communities/${encodeURIComponent(att.entity_id)}`}
+            className="absolute top-5 left-5 sm:top-6 sm:left-6 inline-flex items-center gap-1.5 bg-white/95 backdrop-blur text-black px-4 py-2 rounded-full label hover:bg-cream"
+          >
+            ← <T>Back</T>
+          </Link>
+
+          <div className="relative h-full max-w-5xl mx-auto px-5 sm:px-8 pt-20 pb-10 sm:pb-14 flex flex-col justify-end fadeup">
+            <p className="label text-white/85 mb-4">{community}</p>
+            <h1 className="font-display-tight text-white text-5xl sm:text-7xl lg:text-8xl leading-[0.92] mb-3">
+              <T>{phrase}</T>
+            </h1>
+            <p className="text-white/95 text-xl sm:text-2xl">{date}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── BODY ─────────────────────────────────────────────────────────── */}
+      <section className="max-w-3xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+        {/* If this record was superseded by a correction, show the banner first */}
+        {correctedBy.length > 0 && <CorrectedByBanner entries={correctedBy} />}
+
+        {/* If this IS a correction, link back to the original */}
+        {corrects && <CorrectsNote original={corrects} />}
+
+        {summary && summary !== phrase && (
+          <div className="border-l-4 border-accent pl-6 sm:pl-8 mb-12 fadeup">
+            <p className="font-display text-2xl sm:text-3xl leading-snug">
+              <T>{summary}</T>
+            </p>
           </div>
         )}
-      </div>
-    </div>
-  );
-}
 
-function Row({
-  label,
-  value,
-  mono,
-}: {
-  label: string;
-  value: string;
-  mono?: boolean;
-}) {
-  return (
-    <div className="flex flex-col sm:flex-row sm:items-start gap-1">
-      <span className="text-sm text-muted w-36 shrink-0">{label}</span>
-      <span
-        className={`text-sm break-all ${mono ? "font-mono" : ""}`}
-      >
-        {value}
-      </span>
-    </div>
-  );
-}
+        <PhotoGallery photos={metadata.photos} />
 
-function ExtLink({ label, href }: { label: string; href: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-sm text-[var(--accent)] hover:underline block"
-    >
-      {label} &rarr;
-    </a>
+        <div className="text-center mb-14">
+          <Link
+            href={`/communities/${encodeURIComponent(att.entity_id)}`}
+            className="btn-primary"
+          >
+            <T>See all our records</T>
+            <span>→</span>
+          </Link>
+        </div>
+
+        <TechnicalProof
+          uid={att.uid}
+          txHash={att.tx_hash}
+          attestedBy={att.attested_by}
+          refCid={att.ref_cid}
+          fullCid={metadata.__fullCid}
+        />
+      </section>
+    </article>
   );
 }

@@ -18,19 +18,35 @@ const EAS_ABI = [
 ];
 
 // Schema ABI for decoding attestation data payloads
-const ACTIVITY_SCHEMA = [
+// v1: ref is bytes32 (truncated CID). v2: ref is string (full CID).
+const ACTIVITY_SCHEMA_V1 = [
   { name: "entityId",    type: "bytes32" },
   { name: "activityRef", type: "bytes32" },
   { name: "timestamp",   type: "uint64"  },
   { name: "attestedBy",  type: "address" },
 ];
-
-const GOVERNANCE_SCHEMA = [
+const ACTIVITY_SCHEMA_V2 = [
+  { name: "entityId",    type: "bytes32" },
+  { name: "activityRef", type: "string"  },
+  { name: "timestamp",   type: "uint64"  },
+  { name: "attestedBy",  type: "address" },
+];
+const GOVERNANCE_SCHEMA_V1 = [
   { name: "entityId",    type: "bytes32" },
   { name: "proposalRef", type: "bytes32" },
   { name: "timestamp",   type: "uint64"  },
   { name: "attestedBy",  type: "address" },
 ];
+const GOVERNANCE_SCHEMA_V2 = [
+  { name: "entityId",    type: "bytes32" },
+  { name: "proposalRef", type: "string"  },
+  { name: "timestamp",   type: "uint64"  },
+  { name: "attestedBy",  type: "address" },
+];
+
+// Compatibility aliases (kept for any external references)
+const ACTIVITY_SCHEMA = ACTIVITY_SCHEMA_V1;
+const GOVERNANCE_SCHEMA = GOVERNANCE_SCHEMA_V1;
 
 // ─── Watcher state ────────────────────────────────────────────────────────
 
@@ -84,10 +100,23 @@ async function fetchIpfsMetadata(cid: string): Promise<Record<string, unknown> |
 }
 
 /**
- * Decode raw `bytes` attestation data for Activity schema.
- * Returns decoded fields or null on error.
+ * Decode a bytes32-encoded IPFS CID back to its ASCII form (truncated to 32 chars).
+ * Used for v1 schema where CIDs were stored as bytes32.
  */
-function decodeActivityData(data: string): {
+function decodeBytes32Cid(hex: string): string {
+  try {
+    const buf = Buffer.from(hex.startsWith("0x") ? hex.slice(2) : hex, "hex");
+    return buf.toString("utf8").replace(/\0+$/, "");
+  } catch {
+    return hex;
+  }
+}
+
+/**
+ * Decode raw `bytes` attestation data for Activity schema.
+ * `version` selects v1 (bytes32 ref) or v2 (string ref).
+ */
+function decodeActivityData(data: string, version: "v1" | "v2"): {
   entityId: string;
   activityRef: string;
   timestamp: number;
@@ -95,11 +124,13 @@ function decodeActivityData(data: string): {
 } | null {
   try {
     const abiCoder = ethers.AbiCoder.defaultAbiCoder();
-    const types = ACTIVITY_SCHEMA.map((f) => f.type);
+    const schema = version === "v2" ? ACTIVITY_SCHEMA_V2 : ACTIVITY_SCHEMA_V1;
+    const types = schema.map((f) => f.type);
     const decoded = abiCoder.decode(types, data);
+    const rawRef = decoded[1] as string;
     return {
       entityId:    decodeBytes32(decoded[0]),
-      activityRef: decoded[1] as string, // bytes32 hash of CID
+      activityRef: version === "v2" ? rawRef : decodeBytes32Cid(rawRef),
       timestamp:   Number(decoded[2]),
       attestedBy:  decoded[3] as string,
     };
@@ -111,8 +142,9 @@ function decodeActivityData(data: string): {
 
 /**
  * Decode raw `bytes` attestation data for Governance schema.
+ * `version` selects v1 (bytes32 ref) or v2 (string ref).
  */
-function decodeGovernanceData(data: string): {
+function decodeGovernanceData(data: string, version: "v1" | "v2"): {
   entityId: string;
   proposalRef: string;
   timestamp: number;
@@ -120,11 +152,13 @@ function decodeGovernanceData(data: string): {
 } | null {
   try {
     const abiCoder = ethers.AbiCoder.defaultAbiCoder();
-    const types = GOVERNANCE_SCHEMA.map((f) => f.type);
+    const schema = version === "v2" ? GOVERNANCE_SCHEMA_V2 : GOVERNANCE_SCHEMA_V1;
+    const types = schema.map((f) => f.type);
     const decoded = abiCoder.decode(types, data);
+    const rawRef = decoded[1] as string;
     return {
       entityId:    decodeBytes32(decoded[0]),
-      proposalRef: decoded[1] as string,
+      proposalRef: version === "v2" ? rawRef : decodeBytes32Cid(rawRef),
       timestamp:   Number(decoded[2]),
       attestedBy:  decoded[3] as string,
     };
@@ -144,11 +178,15 @@ async function poll(): Promise<void> {
       provider = new ethers.JsonRpcProvider(config.BASE_RPC);
     }
 
-    const activitySchema   = config.ACTIVITY_SCHEMA_UID;
-    const governanceSchema = config.GOVERNANCE_SCHEMA_UID;
+    // All schemas to watch — v1 (bytes32 ref) and v2 (string ref).
+    const schemaTargets: Array<{ uid: string; type: "activity" | "governance"; version: "v1" | "v2" }> = [];
+    if (config.ACTIVITY_SCHEMA_UID)      schemaTargets.push({ uid: config.ACTIVITY_SCHEMA_UID, type: "activity", version: "v1" });
+    if (config.ACTIVITY_SCHEMA_UID_V2)   schemaTargets.push({ uid: config.ACTIVITY_SCHEMA_UID_V2, type: "activity", version: "v2" });
+    if (config.GOVERNANCE_SCHEMA_UID)    schemaTargets.push({ uid: config.GOVERNANCE_SCHEMA_UID, type: "governance", version: "v1" });
+    if (config.GOVERNANCE_SCHEMA_UID_V2) schemaTargets.push({ uid: config.GOVERNANCE_SCHEMA_UID_V2, type: "governance", version: "v2" });
 
-    if (!activitySchema && !governanceSchema) {
-      console.warn("[watcher] No schema UIDs configured — nothing to index. Set PRUEBA_ACTIVITY_SCHEMA_UID and/or PRUEBA_GOVERNANCE_SCHEMA_UID.");
+    if (schemaTargets.length === 0) {
+      console.warn("[watcher] No schema UIDs configured — nothing to index.");
       scheduleNext();
       return;
     }
@@ -175,31 +213,25 @@ async function poll(): Promise<void> {
 
     const eas = new ethers.Contract(config.EAS_CONTRACT, EAS_ABI, provider);
 
-    // Build schema filter — watch for both schemas in one query if possible
-    const schemasToWatch = [activitySchema, governanceSchema].filter(Boolean);
-
-    for (const schemaUid of schemasToWatch) {
-      if (!schemaUid) continue;
-
-      const schemaType = schemaUid === activitySchema ? "activity" : "governance";
-
-      // Filter: Attested(recipient, attester, uid, schema=schemaUid)
-      const filter = eas.filters.Attested(null, null, null, schemaUid);
+    for (const target of schemaTargets) {
+      const filter = eas.filters.Attested(null, null, null, target.uid);
 
       let events: ethers.EventLog[];
       try {
         const raw = await eas.queryFilter(filter, fromBlock, toBlock);
         events = raw as ethers.EventLog[];
       } catch (err) {
-        console.error(`[watcher] queryFilter error for ${schemaType}:`, (err as Error).message);
+        console.error(`[watcher] queryFilter error for ${target.type} ${target.version}:`, (err as Error).message);
         continue;
       }
 
-      console.log(`[watcher] Found ${events.length} ${schemaType} event(s)`);
+      if (events.length > 0) {
+        console.log(`[watcher] Found ${events.length} ${target.type} ${target.version} event(s)`);
+      }
 
       for (const event of events) {
         try {
-          await processEvent(event, schemaType, eas);
+          await processEvent(event, target.type, target.version, eas);
         } catch (err) {
           console.error(`[watcher] Error processing event ${event.transactionHash}:`, err);
         }
@@ -220,6 +252,7 @@ async function poll(): Promise<void> {
 async function processEvent(
   event: ethers.EventLog,
   schemaType: "activity" | "governance",
+  schemaVersion: "v1" | "v2",
   eas: ethers.Contract
 ): Promise<void> {
   // uid is the 3rd indexed topic (args[2])
@@ -258,14 +291,14 @@ async function processEvent(
   let ipfsMeta: Record<string, unknown> | null = null;
 
   if (schemaType === "activity") {
-    const decoded = decodeActivityData(att.data);
+    const decoded = decodeActivityData(att.data, schemaVersion);
     if (!decoded) return;
     entityId   = decoded.entityId;
     refCid     = decoded.activityRef;
     timestamp  = decoded.timestamp;
     attestedBy = decoded.attestedBy;
   } else {
-    const decoded = decodeGovernanceData(att.data);
+    const decoded = decodeGovernanceData(att.data, schemaVersion);
     if (!decoded) return;
     entityId   = decoded.entityId;
     refCid     = decoded.proposalRef;
@@ -276,6 +309,10 @@ async function processEvent(
   // Attempt to fetch IPFS metadata (best-effort)
   ipfsMeta = await fetchIpfsMetadata(refCid);
 
+  // refUID: zero bytes32 means "no parent". Store null for that case.
+  const ZERO_UID = "0x" + "0".repeat(64);
+  const refUid = att.refUID && att.refUID !== ZERO_UID ? att.refUID : null;
+
   const record: Attestation = {
     uid,
     schema_type: schemaType,
@@ -283,6 +320,7 @@ async function processEvent(
     ref_cid:     refCid,
     timestamp,
     attested_by: attestedBy,
+    ref_uid:     refUid,
     tx_hash:     event.transactionHash,
     block_number: event.blockNumber,
     metadata_json: ipfsMeta ? JSON.stringify(ipfsMeta) : null,

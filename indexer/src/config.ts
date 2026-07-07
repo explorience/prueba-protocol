@@ -14,6 +14,10 @@ export const config = {
   ACTIVITY_SCHEMA_UID: process.env.PRUEBA_ACTIVITY_SCHEMA_UID || "",
   GOVERNANCE_SCHEMA_UID: process.env.PRUEBA_GOVERNANCE_SCHEMA_UID || "",
 
+  // v2 schemas store activityRef/proposalRef as `string` (fits full IPFS CID).
+  ACTIVITY_SCHEMA_UID_V2: process.env.PRUEBA_ACTIVITY_SCHEMA_UID_V2 || "",
+  GOVERNANCE_SCHEMA_UID_V2: process.env.PRUEBA_GOVERNANCE_SCHEMA_UID_V2 || "",
+
   // SQLite database path
   DB_PATH: process.env.DB_PATH || "./data/prueba.db",
 

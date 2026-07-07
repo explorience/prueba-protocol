@@ -1,34 +1,47 @@
 import Link from "next/link";
 import type { Community } from "@/lib/api";
 
+// Render a stat only when it has a value; pluralise correctly; use the
+// accent colour so it's visible on the cream canvas (was text-white → invisible).
+function Stat({ n, label }: { n: number; label: string }) {
+  if (!n) return null;
+  return (
+    <span>
+      <strong className="text-accent font-display">{n.toLocaleString()}</strong>{" "}
+      {label}
+      {n === 1 ? "" : "s"}
+    </span>
+  );
+}
+
 export function CommunityCard({ community }: { community: Community }) {
+  const hasStats =
+    community.total_sessions ||
+    community.total_decisions ||
+    community.total_participants;
+
   return (
     <Link
-      href={`/communities/${community.entity_id}`}
-      className="border border-[var(--border)] rounded-lg p-6 hover:border-[var(--accent)] transition block"
+      href={`/communities/${encodeURIComponent(community.entity_id)}`}
+      className="border border-strong rounded-2xl p-6 hover:border-[var(--accent)] transition block"
     >
-      <h3 className="font-semibold text-lg mb-1">
-        {community.name || community.entity_id.slice(0, 12) + "..."}
+      <h3 className="font-display text-2xl mb-2">
+        {community.name || community.entity_id}
       </h3>
       {community.description && (
-        <p className="text-sm text-muted mb-4 line-clamp-2">
+        <p className="text-sm text-soft mb-4 line-clamp-2">
           {community.description}
         </p>
       )}
-      <div className="flex gap-4 text-sm text-muted">
-        <span>
-          <strong className="text-white">{community.total_sessions}</strong>{" "}
-          sessions
-        </span>
-        <span>
-          <strong className="text-white">{community.total_decisions}</strong>{" "}
-          decisions
-        </span>
-        <span>
-          <strong className="text-white">{community.total_participants}</strong>{" "}
-          participants
-        </span>
-      </div>
+      {hasStats ? (
+        <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-soft">
+          <Stat n={community.total_sessions} label="session" />
+          <Stat n={community.total_decisions} label="decision" />
+          <Stat n={community.total_participants} label="participant" />
+        </div>
+      ) : (
+        <p className="text-sm text-soft">Records on Base →</p>
+      )}
     </Link>
   );
 }
