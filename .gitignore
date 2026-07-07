@@ -13,3 +13,5 @@ data/
 # Local PM2 launch scripts (contain env-specific paths)
 frontend/start.sh
 indexer/start.sh
+.vercel
+.env*

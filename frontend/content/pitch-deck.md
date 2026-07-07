@@ -67,7 +67,7 @@ A bot in your group chat that turns conversations into permanent, verifiable rec
 
 1. **Organiser describes what happened** — natural language, any language
 2. **Bot confirms details** — "28 girls, 90 min, Lionsgate Gym? Correct?"
-3. **3 community members reply "confirm"** — social multisig
+3. **3 community members reply "confirm"** — community confirmation in the chat
 4. **Record saved permanently** — metadata on IPFS, attestation on Base
 5. **Public verification link** — anyone can check, forever
 
@@ -192,9 +192,9 @@ The workshop shaped how PRUEBA's WhatsApp flow now works in practice. The protoc
 
 ---
 
-## Social Multisig — The Trust Model
+## Community Confirmation — The Trust Model
 
-The innovation that replaces wallets.
+The idea that replaces wallets.
 
 - Bot holds the signing key (community never needs a wallet)
 - **3 confirmations required** before any record goes permanent
@@ -202,7 +202,7 @@ The innovation that replaces wallets.
 - Threshold configurable per community
 - Maps to how communities already make decisions — **together**
 
-> "Social multisig" is our term. It's community consensus expressed through chat confirmations. The bot won't write anything on-chain until enough people verify.
+> To be precise: this isn't an on-chain multisig. There's one signer — the bot — and the multiple confirmations happen in the group chat. It's community consensus, not cryptography, doing the "did this really happen?" work.
 
 ---
 
@@ -363,7 +363,7 @@ All rich data lives in IPFS. On-chain attestation is a pointer + timestamp + sig
 **Bot wallet:** `0xc2568e680076eb5c9B488f65Cb5076048E5E0805`
 
 - Single delegated key — bot signs on behalf of communities
-- Social multisig at the UX layer (not contract layer) for v1
+- Community confirmation at the UX layer (not contract layer) for v1
 - Planned: per-community signing keys, EAS delegation spec
 
 ---
@@ -372,7 +372,7 @@ All rich data lives in IPFS. On-chain attestation is a pointer + timestamp + sig
 
 1. **`entityId` encoding** — ENS namehash? keccak(slug)? What's most composable?
 2. **IPFS ref type** — `bytes32` (keccak of CID, lossy) vs `string` (full CID)?
-3. **Social multisig on-chain** — resolver contract that checks confirmations, or UX-layer enough for v1?
+3. **Community confirmation on-chain** — resolver contract that checks confirmations, or UX-layer enough for v1?
 4. **Per-community key management** — patterns that don't require communities to hold private keys?
 5. **NEAR ↔ Base bridge** — if IronClaw agents attest on NEAR, clean way to publish to EAS on Base?
 
@@ -427,7 +427,7 @@ All rich data lives in IPFS. On-chain attestation is a pointer + timestamp + sig
 ## We Need Your Input
 
 - **Schema design** — prototypes, not final. What should we track?
-- **Social multisig threshold** — is 3 right? Should it vary?
+- **Community confirmation threshold** — is 3 right? Should it vary?
 - **Governance model** — consensus, elder, coordinator models — not just voting
 - **Integration with IronClaw/NEAR** — how does this complement Rather's infrastructure?
 - **Custom payment-reveal pipeline** — what does automated proof → payment look like for your communities?

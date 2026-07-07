@@ -16,18 +16,21 @@ export default function Home() {
           <h1 className="font-display text-6xl sm:text-8xl lg:text-9xl mb-6">
             <T>Real moments.</T>
             <br />
-            <span className="text-accent">
+            <span className="gradient-text">
               <T>Saved forever.</T>
             </span>
           </h1>
-          <p className="text-soft text-xl sm:text-2xl max-w-2xl mx-auto mb-10">
+          <p className="text-soft text-xl sm:text-2xl max-w-2xl mx-auto mb-6">
             <T>
               Permanent, verifiable proof that communities gathered, decided, and acted —
               using the tools they already have. No wallets. No new apps. No English required.
             </T>
           </p>
+          <p className="font-display text-2xl sm:text-3xl text-accent mb-10">
+            <T>Built for the people who already do the work.</T>
+          </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <a href="/communities/sarreya-sport" className="btn-primary">
+            <a href="/communities/Sarreya%20Sport" className="btn-primary">
               <T>See Sarreya Sport</T>
               <span>→</span>
             </a>
@@ -58,8 +61,8 @@ export default function Home() {
             </p>
             <p className="text-soft">
               <T>
-                Three community members reply &ldquo;confirm.&rdquo; That&rsquo;s the social
-                multisig — no wallets, no crypto literacy needed.
+                Three community members reply &ldquo;confirm.&rdquo; That shared confirmation
+                is the proof — no wallets, no crypto literacy needed.
               </T>
             </p>
           </div>

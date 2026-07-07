@@ -23,9 +23,9 @@ export default function TechnicalProof({
     <details
       open={open}
       onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}
-      className="rounded-2xl border border-strong bg-white p-1.5"
+      className="rounded-2xl border border-strong bg-surface p-1.5"
     >
-      <summary className="list-none cursor-pointer select-none flex items-center justify-between label text-soft hover:text-black px-5 py-4">
+      <summary className="list-none cursor-pointer select-none flex items-center justify-between label text-soft hover:text-accent px-5 py-4">
         <span>🔐 <T>Verify on blockchain</T></span>
         <span className="text-base">{open ? "−" : "+"}</span>
       </summary>

@@ -3,26 +3,33 @@
 @tailwind utilities;
 
 :root {
-  --bg: #fdf9f1;
-  --bg-soft: #faf3e3;
-  --fg: #0a0a0a;
-  --fg-soft: #6b7280;
-  --muted: #9ca3af;
-  --border: #f3f4f6;
-  --border-strong: #e5e7eb;
+  /* Dark protocol theme — aligned to the AIFS / Prueba design system */
+  --bg: #111111;
+  --bg-soft: #171719;
+  --surface: #1a1a1a;
+  --surface-raised: #1f2937;
+  --fg: #ffffff;
+  --fg-soft: #9ba3b4;
+  --muted: #6b7280;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
 
-  /* Sarreya rust — primary brand */
-  --accent: #b54a1f;
-  --accent-dark: #8a3818;
-  --accent-soft: #fce8df;
+  /* Blue primary — actions, links, highlights */
+  --accent: #2aa0f6;
+  --accent-dark: #1b83d4;
+  --accent-soft: rgba(42, 160, 246, 0.14);
 
-  /* Playful palette */
-  --sun: #fbbf24;       /* football yellow */
-  --pitch: #059669;     /* grass green */
-  --sky: #0ea5e9;       /* sky blue */
-  --rose: #ec4899;      /* hot pink */
-  --plum: #7c3aed;      /* purple */
-  --cream: #fef9c3;
+  /* Magenta secondary — decorative glows only, never body text */
+  --secondary: #f301f8;
+  --glow: #5a6ded;
+
+  /* Palette, repurposed onto the dark theme */
+  --sun: #2aa0f6;
+  --pitch: #4ade80;
+  --sky: #2aa0f6;
+  --rose: #f301f8;
+  --plum: #8b5cf6;
+  --cream: rgba(42, 160, 246, 0.12);
 }
 
 * {
@@ -39,22 +46,19 @@ body {
   font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
   font-size: 17px;
   line-height: 1.55;
-  font-feature-settings: "ss01", "ss02", "cv11";
 }
 
 .font-display {
-  font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
-  font-variation-settings: "wdth" 100, "opsz" 96;
-  letter-spacing: -0.025em;
-  font-weight: 700;
-  line-height: 0.98;
+  font-family: "Red Hat Display", "DM Sans", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
 }
 
 .font-display-tight {
-  font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
-  font-variation-settings: "wdth" 85, "opsz" 96;
+  font-family: "Red Hat Display", "DM Sans", system-ui, sans-serif;
+  font-weight: 900;
   letter-spacing: -0.03em;
-  font-weight: 800;
   line-height: 0.95;
 }
 
@@ -62,10 +66,20 @@ body {
   font-family: "JetBrains Mono", ui-monospace, monospace;
 }
 
+/* Signature blue→magenta gradient text (Rather's hero accent) */
+.gradient-text {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
 @layer utilities {
   .text-muted { color: var(--muted); }
   .text-soft { color: var(--fg-soft); }
   .bg-cream { background: var(--cream); }
+  .bg-surface { background: var(--surface); }
   .bg-accent { background: var(--accent); }
   .text-accent { color: var(--accent); }
   .bg-accent-soft { background: var(--accent-soft); }
@@ -81,73 +95,89 @@ body {
   .bg-plum { background: var(--plum); }
   .border-strong { border-color: var(--border-strong); }
 
-  .display { font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif; font-weight: 700; letter-spacing: -0.025em; line-height: 0.98; }
-
-  .label {
-    font-family: "DM Sans", system-ui, sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+  .display {
+    font-family: "Red Hat Display", "DM Sans", system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
   }
 
-  /* Buttons */
+  .label {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+
+  /* Buttons — blue primary, outline secondary */
   .btn-primary {
-    background: var(--fg);
-    color: #fff;
+    background: var(--accent);
+    color: #08131f;
     font-family: "DM Sans", sans-serif;
     font-weight: 700;
     font-size: 16px;
-    padding: 16px 28px;
+    padding: 15px 28px;
     border-radius: 999px;
     display: inline-flex;
     align-items: center;
     gap: 10px;
     transition: all 0.18s ease;
   }
-  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(181, 74, 31, 0.5); }
+  .btn-primary:hover {
+    background: #4fb3f8;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 34px -10px rgba(42, 160, 246, 0.6);
+  }
 
   .btn-secondary {
-    background: var(--accent);
-    color: #fff;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
     font-family: "DM Sans", sans-serif;
     font-weight: 700;
     font-size: 14px;
-    padding: 12px 22px;
+    padding: 11px 22px;
     border-radius: 999px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
     transition: all 0.18s ease;
   }
-  .btn-secondary:hover { background: var(--fg); transform: translateY(-2px); }
+  .btn-secondary:hover {
+    background: var(--accent-soft);
+    transform: translateY(-2px);
+  }
 
-  /* Sticker / tag */
+  /* Eyebrow / tag pill */
   .sticker {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 12px;
+    padding: 7px 14px;
     border-radius: 999px;
-    font-family: "DM Sans", sans-serif;
-    font-weight: 700;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-weight: 600;
     font-size: 12px;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     line-height: 1;
   }
 
-  /* Card variants */
-  .card-tilt-l { transform: rotate(-0.6deg); }
-  .card-tilt-r { transform: rotate(0.6deg); }
+  /* Clean protocol look — drop the playful tilt */
+  .card-tilt-l { transform: none; }
+  .card-tilt-r { transform: none; }
 
-  /* Gradients */
-  .gradient-rust { background: linear-gradient(135deg, #f7c9b5 0%, #d9714d 50%, #b54a1f 100%); }
-  .gradient-sun  { background: linear-gradient(135deg, #fef3c7 0%, #fbbf24 50%, #d97706 100%); }
-  .gradient-pitch { background: linear-gradient(135deg, #d1fae5 0%, #10b981 50%, #047857 100%); }
-  .gradient-sky  { background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 50%, #0369a1 100%); }
-  .gradient-rose { background: linear-gradient(135deg, #fce7f3 0%, #ec4899 50%, #be185d 100%); }
-  .gradient-plum { background: linear-gradient(135deg, #ede9fe 0%, #a78bfa 50%, #6d28d9 100%); }
-  .gradient-night { background: linear-gradient(135deg, #1f2937 0%, #b54a1f 80%, #ea580c 100%); }
+  /* Blue / magenta / indigo gradients + glows */
+  .gradient-rust  { background: linear-gradient(135deg, #12314f 0%, #2aa0f6 60%, #5a6ded 100%); }
+  .gradient-sun   { background: linear-gradient(135deg, #12314f 0%, #2aa0f6 100%); }
+  .gradient-pitch { background: linear-gradient(135deg, #1e1b4b 0%, #5a6ded 100%); }
+  .gradient-sky   { background: linear-gradient(135deg, #0f2a45 0%, #2aa0f6 100%); }
+  .gradient-rose  { background: linear-gradient(135deg, #3d0b4a 0%, #f301f8 100%); }
+  .gradient-plum  { background: linear-gradient(135deg, #2e1065 0%, #8b5cf6 100%); }
+  .gradient-night { background: linear-gradient(135deg, #0f172a 0%, #2aa0f6 100%); }
 }
 
 button, a {

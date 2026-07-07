@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import T from "@/components/T";
 import { activityEmoji, activityGradient, formatDate, photoUrl, bigPhrase, cycledColor } from "@/lib/activity";
+import { realMoments, momentStats } from "@/lib/api";
 import type { Community, Attestation, PaginatedResponse } from "@/lib/api";
 
 const BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3300";
@@ -32,11 +33,13 @@ export default function CommunityDetailPage() {
       .catch(() => setError("Couldn't load."));
   }, [entityId]);
 
+  // Only genuine community moments (drops dev/test records + superseded corrections).
+  const moments = useMemo(() => realMoments(sessions ?? []), [sessions]);
+  const stats = useMemo(() => momentStats(moments), [moments]);
   const sinceDate = useMemo(() => {
-    if (!sessions || sessions.length === 0) return null;
-    const ts = Math.min(...sessions.map((s) => s.timestamp));
-    return new Date(ts * 1000).toLocaleDateString("en-US", { month: "short", year: "numeric" });
-  }, [sessions]);
+    if (!stats.first) return null;
+    return new Date(stats.first * 1000).toLocaleDateString("en-US", { month: "short", year: "numeric" });
+  }, [stats]);
 
   if (error) {
     return (
@@ -90,27 +93,25 @@ export default function CommunityDetailPage() {
       </section>
 
       {/* ── STATS ───────────────────────────────────────────────────────── */}
-      {community && (
+      {community && stats.sessions > 0 && (
         <section className="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20 grid grid-cols-1 sm:grid-cols-3 gap-5">
           <StatBlock
-            value={community.total_sessions}
+            value={stats.sessions}
             label={<T>Moments recorded</T>}
-            bg="bg-cream"
+            bg="bg-surface"
             text="text-accent"
-            tilt="card-tilt-l"
           />
           <StatBlock
-            value={community.total_participants}
-            label={<T>Lives touched</T>}
-            bg="bg-pitch"
+            value={stats.participants}
+            label={<T>Participants</T>}
+            bg="bg-surface"
             text="text-white"
           />
           <StatBlock
             value={sinceDate || "—"}
             label={<T>Since</T>}
-            bg="bg-sky"
-            text="text-white"
-            tilt="card-tilt-r"
+            bg="bg-surface"
+            text="text-accent"
             isText
           />
         </section>
@@ -129,11 +130,11 @@ export default function CommunityDetailPage() {
 
         {sessions === null ? (
           <p className="text-soft text-xl py-12 text-center">…</p>
-        ) : sessions.length === 0 ? (
+        ) : moments.length === 0 ? (
           <p className="text-soft text-xl py-12 text-center"><T>No records yet.</T></p>
         ) : (
           <ul className="grid gap-6 sm:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-            {sessions.map((att, i) => (
+            {moments.map((att, i) => (
               <SessionCard key={att.uid} att={att} index={i} />
             ))}
           </ul>
@@ -159,7 +160,7 @@ function StatBlock({
   isText?: boolean;
 }) {
   return (
-    <div className={`relative ${bg} ${text} rounded-3xl p-7 sm:p-8 ${tilt} pop`}>
+    <div className={`relative ${bg} ${text} border border-strong rounded-3xl p-7 sm:p-8 ${tilt} pop`}>
       <div className={`font-display ${isText ? "text-4xl sm:text-5xl" : "text-6xl sm:text-7xl"} leading-none mb-3`}>
         {value}
       </div>

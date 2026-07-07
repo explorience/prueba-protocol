@@ -10,9 +10,9 @@ PRUEBA is a thin layer that sits on top of conversations communities are already
 
 ---
 
-## The trust model — "social multisig"
+## The trust model — community confirmation
 
-The thing that makes PRUEBA different from typical web3 attestation tools is that **community members never touch a wallet**. The signing key is held by the bot. The trust comes from people — three community members typing "confirm" in the chat — not from cryptography on the human side.
+The thing that makes PRUEBA different from typical web3 attestation tools is that **community members never touch a wallet**. The signing key is held by the bot. The trust comes from people — three community members typing "confirm" in the chat — not from cryptography on the human side. (We don't call this a "multisig": there's one signer, the bot; the multiple confirmations happen in the chat, not on-chain.)
 
 Why this works:
 
@@ -28,7 +28,7 @@ The cryptography is doing the boring permanence work; the trust is doing the mea
 
 1. **Describe** — somebody types in the group: *"Saturday practice, 22 girls, 2 hours at Banadir stadium."*
 2. **Confirm with the bot** — the bot replies in the same language: *"Got it — 22 girls, 2 hours, Banadir stadium, Saturday June 1st. Is that right?"*
-3. **Social multisig** — three other community members reply *"confirm"* (or 👍, or "yes", in their own language).
+3. **Community confirmation** — three other community members reply *"confirm"* (or 👍, or "yes", in their own language).
 4. **Keep** — the bot uploads the structured metadata to IPFS, then signs an EAS attestation on Base referencing that metadata's CID. The on-chain record now exists.
 5. **Share** — the bot replies with a verification link. Anyone can click it to see the record on the public dashboard, or look up the attestation on [EAS Scan](https://base.easscan.org/).
 
@@ -387,7 +387,7 @@ A: ~$0.01 per attestation at current Base gas prices. The bot wallet pays it. Co
 **Q: How do you handle abusive or false records?**
 A: Records that go on-chain have already been confirmed by 3+ community members. If a community later wants to flag a record as disputed, we add a follow-up "dispute" attestation that references the original — the original stays in place (permanence) but the dispute is visible alongside it. This is more honest than silent deletion.
 
-**Q: What if the social-multisig is gamed (3 colluding members)?**
+**Q: What if the confirmations are gamed (3 colluding members)?**
 A: Then the record is wrong, but it's *attributably* wrong — the three confirmers' names are in the metadata. Downstream verifiers (funders, partners) can choose to weight records by which community members confirmed them. The protocol doesn't fix this; community accountability does.
 
 **Q: Why Base, why EAS, why IPFS?**

@@ -1,4 +1,4 @@
-import { getCommunities } from "@/lib/api";
+import { getCommunities, getSessions, realMoments, momentStats } from "@/lib/api";
 import { CommunityCard } from "@/components/CommunityCard";
 
 // Communities to hide from the public list (test entries, internal-only, etc.)
@@ -6,6 +6,9 @@ const HIDDEN_ENTITY_IDS = new Set<string>([
   "AIFS Consortium",
   "aifs-consortium",
 ]);
+
+// Defensively hide zero-address / raw-hex test entities (e.g. a stray 0x0000…e0).
+const isJunkEntity = (id: string) => /^0x0{6,}/i.test(id);
 
 export default async function CommunitiesPage() {
   let communities;
@@ -15,9 +18,34 @@ export default async function CommunitiesPage() {
     communities = null;
   }
 
-  const visible = communities
-    ? communities.filter((c) => !HIDDEN_ENTITY_IDS.has(c.entity_id))
+  let visible = communities
+    ? communities.filter(
+        (c) => !HIDDEN_ENTITY_IDS.has(c.entity_id) && !isJunkEntity(c.entity_id)
+      )
     : null;
+
+  // Recompute each card's headline stats from genuine community moments only
+  // (drops dev/test attestations), so the list matches the community detail page.
+  if (visible) {
+    visible = await Promise.all(
+      visible.map(async (c) => {
+        try {
+          const res = await getSessions(c.entity_id, 1, 100);
+          const s = momentStats(realMoments(res.data || []));
+          return {
+            ...c,
+            total_sessions: s.sessions,
+            total_participants: s.participants,
+            total_decisions: 0,
+          };
+        } catch {
+          return c;
+        }
+      })
+    );
+    // Hide communities that have no genuine moments once test records are removed.
+    visible = visible.filter((c) => c.total_sessions > 0);
+  }
 
   return (
     <div className="max-w-5xl mx-auto px-5 py-12 sm:py-16">
