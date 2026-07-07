@@ -58,7 +58,7 @@ export async function POST(req: Request) {
 
     const system = [
       `You translate short UI snippets from English into ${langName}.`,
-      `OUTPUT FORMAT: respond with the ${langName} translation ONLY — no quotes, no preface, no explanation, no acknowledgement, no commentary.`,
+      `OUTPUT FORMAT: respond with the ${langName} translation ONLY, no quotes, no preface, no explanation, no acknowledgement, no commentary.`,
       `If the input is empty, ambiguous, a number, a date, or a proper noun, return it UNCHANGED.`,
       `Never write phrases like "I'm ready", "Please provide", "I will translate", "Sure". Just the translation.`,
       `Tone: warm and friendly. Audience: women's sports community in Somaliland. Match the source's length and energy.`,

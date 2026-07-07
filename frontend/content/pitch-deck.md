@@ -1,4 +1,4 @@
-# PRUEBA — Full Pitch Deck
+# PRUEBA: Full Pitch Deck
 
 ## Proof of Recognized Use, Evidence-Based Attestation
 
@@ -14,7 +14,7 @@
 
 ## PRUEBA
 
-**Permanent, verifiable proof that communities gathered, decided, and acted — using only the tools they already have.**
+**Permanent, verifiable proof that communities gathered, decided, and acted, using only the tools they already have.**
 
 *prueba* = "proof" in Spanish
 
@@ -42,7 +42,7 @@ The data already exists. It's just trapped.
 - Every session gets discussed in the group chat
 - Every decision gets debated there
 - Every turnout gets mentioned
-- **It's all there — in WhatsApp, in Somali, in the group's own words**
+- **It's all there, in WhatsApp, in Somali, in the group's own words**
 
 We don't need a tracking tool. We need to **listen to what's already being said** and make it permanent.
 
@@ -54,22 +54,22 @@ We don't need a tracking tool. We need to **listen to what's already being said*
 
 A bot in your group chat that turns conversations into permanent, verifiable records.
 
-- **No wallets** — community members never touch crypto
-- **No apps** — works in WhatsApp and Telegram
-- **No English required** — bot speaks Somali, Spanish, English, and more
-- **No trust required** — anyone can independently verify any record
+- **No wallets**: community members never touch crypto
+- **No apps**: works in WhatsApp and Telegram
+- **No English required**: bot speaks Somali, Spanish, English, and more
+- **No trust required**: anyone can independently verify any record
 
-> Emphasise "no wallets" — this is the fundamental difference from POAP, Snapshot, Gitcoin Passport. The bot holds the signing key. The community holds the trust.
+> Emphasise "no wallets", this is the fundamental difference from POAP, Snapshot, Gitcoin Passport. The bot holds the signing key. The community holds the trust.
 
 ---
 
 ## How It Works
 
-1. **Organiser describes what happened** — natural language, any language
-2. **Bot confirms details** — "28 girls, 90 min, Lionsgate Gym? Correct?"
-3. **3 community members reply "confirm"** — community confirmation in the chat
-4. **Record saved permanently** — metadata on IPFS, attestation on Base
-5. **Public verification link** — anyone can check, forever
+1. **Organiser describes what happened**: natural language, any language
+2. **Bot confirms details**: "28 girls, 90 min? Correct?"
+3. **3 community members reply "confirm"**: community confirmation in the chat
+4. **Record saved permanently**: metadata on IPFS, attestation on Base
+5. **Public verification link**: anyone can check, forever
 
 > Walk through slowly. Five steps, all in the same group chat, takes 2 minutes total.
 
@@ -79,20 +79,20 @@ A bot in your group chat that turns conversations into permanent, verifiable rec
 
 ---
 
-## Sarreya Sport — Somaliland
+## Sarreya Sport: Somaliland
 
 **Who:** Women's football collective, Hargeisa. Est. 2015. 50+ girls/women, ages 13-45. Home of Gobanimo FC.
 
 **The scenario:**
 
-- Saturday community session at Lionsgate Gym
+- Saturday community session
 - Coach Asma types: *"Waxaan lahayn tababar maanta, 28 gabdhood, 90 daqiiqo"*
-  *(We had training today, 28 girls, 90 minutes)*
+ *(We had training today, 28 girls, 90 minutes)*
 - Bot responds **in Somali** confirming the details
 - Two other members confirm
 - Permanent record created
 
-> The Somali language support is critical. These are real people in Hargeisa — the tool has to meet them where they are.
+> The Somali language support is critical. These are real people in Hargeisa, the tool has to meet them where they are.
 
 ---
 
@@ -105,13 +105,13 @@ A bot in your group chat that turns conversations into permanent, verifiable rec
 
 **Governance as you grow:**
 
-- Schedule changes, venue decisions, league rules — all logged
+- Schedule changes, venue decisions, league rules, all logged
 - No single person writes the history alone
 
 **A verifiable story:**
 
 - Two years from now, a clear record of every session since you started
-- Portable — it belongs to Sarreya, not to any platform
+- Portable, it belongs to Sarreya, not to any platform
 
 ---
 
@@ -119,19 +119,19 @@ A bot in your group chat that turns conversations into permanent, verifiable rec
 
 You don't need to do anything technical.
 
-**Recording a session** — someone types:
+**Recording a session**: someone types:
 
-> "Practice done. 26 girls, 90 minutes, Banadir stadium."
+> "Practice done. 26 girls, 90 minutes."
 
 Bot responds:
 
-> "✓ 26 girls, 90 min, Banadir stadium, April 5th. Is that right?"
+> "✓ 26 girls, 90 min, April 5th. Is that right?"
 
 After confirmations:
 
 > "Saved permanently ✓ [View record]"
 
-**Recording a decision** — someone types:
+**Recording a decision**: someone types:
 
 > "Agreed: move Saturday practice to 4pm for the next month."
 
@@ -159,7 +159,7 @@ Take a community basketball or sport programme that already has one funded facil
 - Each confirmed by multiple community members
 - "Here are 200 records proving 3,000+ visits" vs "we think about 30 kids use it"
 
-> The concrete funding unlock — the difference between anecdotal evidence and verifiable proof. A funder can click any link and verify independently.
+> The concrete funding unlock, the difference between anecdotal evidence and verifiable proof. A funder can click any link and verify independently.
 
 ---
 
@@ -167,10 +167,10 @@ Take a community basketball or sport programme that already has one funded facil
 
 Not much.
 
-- **Try the bot** — live in your WhatsApp group; @sarreya_bot also live on Telegram
-- **Log sessions when it feels natural** — after practice, someone types what happened
-- **Tell us what's clunky** — feedback shapes what we build
-- **Nothing else** — no wallets, no accounts, no apps, no fees
+- **Try the bot**: live in your WhatsApp group; @sarreya_bot also live on Telegram
+- **Log sessions when it feels natural**: after practice, someone types what happened
+- **Tell us what's clunky**: feedback shapes what we build
+- **Nothing else**: no wallets, no accounts, no apps, no fees
 
 ---
 
@@ -192,7 +192,7 @@ The workshop shaped how PRUEBA's WhatsApp flow now works in practice. The protoc
 
 ---
 
-## Community Confirmation — The Trust Model
+## Community Confirmation: The Trust Model
 
 The idea that replaces wallets.
 
@@ -200,9 +200,9 @@ The idea that replaces wallets.
 - **3 confirmations required** before any record goes permanent
 - No single person can fake a record
 - Threshold configurable per community
-- Maps to how communities already make decisions — **together**
+- Maps to how communities already make decisions, **together**
 
-> To be precise: this isn't an on-chain multisig. There's one signer — the bot — and the multiple confirmations happen in the group chat. It's community consensus, not cryptography, doing the "did this really happen?" work.
+> To be precise: this isn't an on-chain multisig. There's one signer, the bot, and the multiple confirmations happen in the group chat. It's community consensus, not cryptography, doing the "did this really happen?" work.
 
 ---
 
@@ -229,7 +229,7 @@ The idea that replaces wallets.
 
 ## PRUEBA + Confetti = Participatory Funding Stack
 
-[Confetti](https://confetti.win) — "vote. rally. earn." — is a contest protocol where voters buy votes on entries via a rising price curve; 90% goes into a rewards pool that winning voters split. It's a decision + payment layer that reads on-chain data.
+[Confetti](https://confetti.win), "vote. rally. earn.", is a contest protocol where voters buy votes on entries via a rising price curve; 90% goes into a rewards pool that winning voters split. It's a decision + payment layer that reads on-chain data.
 
 | | Confetti | PRUEBA |
 |---|---|---|
@@ -240,10 +240,10 @@ The idea that replaces wallets.
 **The integration:**
 
 1. PRUEBA attests community activity on-chain (sessions, attendance, governance)
-2. Community enters a Confetti contest — entry field includes their PRUEBA entity address
+2. Community enters a Confetti contest, entry field includes their PRUEBA entity address
 3. A Confetti extension reads attestation count/history from that address on-chain
 4. Voters vote with real economic skin in the game
-5. Payment flows automatically to winners — weighted by verified track record
+5. Payment flows automatically to winners, weighted by verified track record
 
 **Why this fits funders' actual need:**
 
@@ -252,13 +252,13 @@ The idea that replaces wallets.
 - Every outcome is on-chain and auditable
 - No wallets needed for community members (Para handles crypto abstraction)
 
-The extension reading PRUEBA attestation data doesn't exist yet — it's a Q3/Q4 build.
+The extension reading PRUEBA attestation data doesn't exist yet, it's a Q3/Q4 build.
 
 ---
 
 ## PRUEBA + poidh = Workflow Bridge (Not a Full Stack)
 
-[poidh.xyz](https://poidh.xyz) — "pics or it didn't happen" — built by AIFS collaborators.
+[poidh.xyz](https://poidh.xyz), "pics or it didn't happen", built by AIFS collaborators.
 
 | | poidh | PRUEBA |
 |---|---|---|
@@ -275,7 +275,7 @@ The extension reading PRUEBA attestation data doesn't exist yet — it's a Q3/Q4
 
 **Where Confetti fits:** For more complex, multi-session proof with automatic payment, Confetti's extension layer reads PRUEBA on-chain data and triggers rewards. poidh is better suited for simpler, one-off proof tasks.
 
-> poidh and PRUEBA are complementary — casual social proof meets formal verifiable records. The technical integration is lightweight, and poidh is a great tool for simple proof-of-action use cases.
+> poidh and PRUEBA are complementary, casual social proof meets formal verifiable records. The technical integration is lightweight, and poidh is a great tool for simple proof-of-action use cases.
 
 ---
 
@@ -287,39 +287,39 @@ The extension reading PRUEBA attestation data doesn't exist yet — it's a Q3/Q4
 
 ```
 Community (WhatsApp / Telegram)
-        ↓
+    ↓
 OpenClaw Bot Agent (NL → structured data, multilingual)
-        ↓
+    ↓
 Metadata JSON → IPFS (Pinata, pinned)
-        ↓
+    ↓
 EAS Attestation (Base mainnet)
-        ↓
+    ↓
 Indexer → REST API (api.pruebaprotocol.org)
-        ↓
+    ↓
 Web Dashboard (pruebaprotocol.org)
 ```
 
 ---
 
-## EAS Schemas (Prototypes — feedback welcome)
+## EAS Schemas (Prototypes: feedback welcome)
 
 Both deployed on Base mainnet.
 
 **Schema A: Community Activity**
 ```solidity
-bytes32 entityId      // Community identifier
-bytes32 activityRef   // IPFS CID (keccak256 → bytes32)
-uint64  timestamp     // Unix timestamp of session
-address attestedBy    // Bot wallet address
+bytes32 entityId   // Community identifier
+bytes32 activityRef  // IPFS CID (keccak256 → bytes32)
+uint64 timestamp   // Unix timestamp of session
+address attestedBy  // Bot wallet address
 ```
 [View on EAS Scan](https://base.easscan.org/schema/view/0x2fc2d7385d068fd2df246752e9d466937e0a9850496ee36e3f834a17ed4fdc2e)
 
 **Schema B: Governance Decision**
 ```solidity
-bytes32 entityId      // Same community identifier
-bytes32 proposalRef   // IPFS CID → governance metadata
-uint64  timestamp     // Unix timestamp of decision
-address attestedBy    // Bot wallet address
+bytes32 entityId   // Same community identifier
+bytes32 proposalRef  // IPFS CID → governance metadata
+uint64 timestamp   // Unix timestamp of decision
+address attestedBy  // Bot wallet address
 ```
 [View on EAS Scan](https://base.easscan.org/schema/view/0xc6f1d7668fb42840b66cf4d4871afd104165bbc8d499dcf5c25ec7ec9ffb152e)
 
@@ -332,29 +332,29 @@ All rich data lives in IPFS. On-chain attestation is a pointer + timestamp + sig
 **Activity metadata:**
 ```json
 {
-  "schema": "prueba-activity-v1",
-  "facilityName": "Lionsgate Gym",
-  "activityType": "football",
-  "sessionDate": "2026-04-05T14:00:00Z",
-  "durationMinutes": 90,
-  "participantCount": 28,
-  "confirmedBy": ["Asma", "Fatima", "Hodan"]
+ "schema": "prueba-activity-v1",
+ "facilityName": "Community sports hall",
+ "activityType": "football",
+ "sessionDate": "2026-04-05T14:00:00Z",
+ "durationMinutes": 90,
+ "participantCount": 28,
+ "confirmedBy": ["Asma", "Fatima", "Hodan"]
 }
 ```
 
 **Governance metadata:**
 ```json
 {
-  "schema": "prueba-governance-v1",
-  "proposalText": "Move Saturday practice to 4pm",
-  "decisionProcess": "consensus",
-  "outcome": "approved",
-  "participantCount": 12,
-  "confirmedBy": ["Asma", "Savannah", "Hodan"]
+ "schema": "prueba-governance-v1",
+ "proposalText": "Move Saturday practice to 4pm",
+ "decisionProcess": "consensus",
+ "outcome": "approved",
+ "participantCount": 12,
+ "confirmedBy": ["Asma", "Savannah", "Hodan"]
 }
 ```
 
-> Note: governance captures decision process (consensus, elder, coordinator, vote) — not just vote tallies. We don't assume Western governance models.
+> Note: governance captures decision process (consensus, elder, coordinator, vote), not just vote tallies. We don't assume Western governance models.
 
 ---
 
@@ -362,7 +362,7 @@ All rich data lives in IPFS. On-chain attestation is a pointer + timestamp + sig
 
 **Bot wallet:** `0xc2568e680076eb5c9B488f65Cb5076048E5E0805`
 
-- Single delegated key — bot signs on behalf of communities
+- Single delegated key, bot signs on behalf of communities
 - Community confirmation at the UX layer (not contract layer) for v1
 - Planned: per-community signing keys, EAS delegation spec
 
@@ -370,11 +370,11 @@ All rich data lives in IPFS. On-chain attestation is a pointer + timestamp + sig
 
 ## Open Design Questions
 
-1. **`entityId` encoding** — ENS namehash? keccak(slug)? What's most composable?
-2. **IPFS ref type** — `bytes32` (keccak of CID, lossy) vs `string` (full CID)?
-3. **Community confirmation on-chain** — resolver contract that checks confirmations, or UX-layer enough for v1?
-4. **Per-community key management** — patterns that don't require communities to hold private keys?
-5. **NEAR ↔ Base bridge** — if IronClaw agents attest on NEAR, clean way to publish to EAS on Base?
+1. **`entityId` encoding**: ENS namehash? keccak(slug)? What's most composable?
+2. **IPFS ref type**: `bytes32` (keccak of CID, lossy) vs `string` (full CID)?
+3. **Community confirmation on-chain**: resolver contract that checks confirmations, or UX-layer enough for v1?
+4. **Per-community key management**: patterns that don't require communities to hold private keys?
+5. **NEAR ↔ Base bridge**: if IronClaw agents attest on NEAR, clean way to publish to EAS on Base?
 
 ---
 
@@ -383,7 +383,7 @@ All rich data lives in IPFS. On-chain attestation is a pointer + timestamp + sig
 **IronClaw / NEAR:**
 
 - Community `entityId` as IronClaw agent address → portable cross-chain identity
-- Each community's attestation bot *as* an IronClaw agent — holding own key, queryable via NEAR
+- Each community's attestation bot *as* an IronClaw agent, holding own key, queryable via NEAR
 - NEAR attestation mirror to Base EAS for funder legibility
 
 **poidh workflow bridge:**
@@ -426,14 +426,14 @@ All rich data lives in IPFS. On-chain attestation is a pointer + timestamp + sig
 
 ## We Need Your Input
 
-- **Schema design** — prototypes, not final. What should we track?
-- **Community confirmation threshold** — is 3 right? Should it vary?
-- **Governance model** — consensus, elder, coordinator models — not just voting
-- **Integration with IronClaw/NEAR** — how does this complement Rather's infrastructure?
-- **Custom payment-reveal pipeline** — what does automated proof → payment look like for your communities?
-- **Other communities** — who else could use this?
+- **Schema design**: prototypes, not final. What should we track?
+- **Community confirmation threshold**: is 3 right? Should it vary?
+- **Governance model**: consensus, elder, coordinator models, not just voting
+- **Integration with IronClaw/NEAR**: how does this complement Rather's infrastructure?
+- **Custom payment-reveal pipeline**: what does automated proof → payment look like for your communities?
+- **Other communities**: who else could use this?
 
-> End with genuine asks. This is collaborative — the AIFS group shapes the protocol.
+> End with genuine asks. This is collaborative, the AIFS group shapes the protocol.
 
 ---
 
@@ -454,4 +454,4 @@ All rich data lives in IPFS. On-chain attestation is a pointer + timestamp + sig
 
 *PRUEBA is a protocol, not a product. The schemas are public. The code is open source. The records are permanent and verifiable by anyone.*
 
-*The question isn't whether communities do valuable work. They do. The question is: can we make that work legible, permanent, and useful — without asking them to change anything about how they already operate?*
+*The question isn't whether communities do valuable work. They do. The question is: can we make that work legible, permanent, and useful, without asking them to change anything about how they already operate?*
