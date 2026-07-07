@@ -112,9 +112,6 @@ export default function HowItWorksPage() {
     <a href="/about" className="btn-secondary">
      About PRUEBA
     </a>
-    <a href="/pitch-deck" className="btn-secondary">
-     Full pitch deck
-    </a>
     <a href="/contact" className="btn-primary">
      Get started
     </a>

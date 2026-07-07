@@ -134,15 +134,6 @@ export default function AboutPage() {
       </a>
      </li>
      <li>
-      <span className="text-soft">Read the full pitch / how-it-works, </span>{" "}
-      <a
-       href="/pitch-deck"
-       className="text-accent hover:underline"
-      >
-       PRUEBA deck
-      </a>
-     </li>
-     <li>
       <span className="text-soft">Get in touch, </span>{" "}
       <a
        href="/contact"

@@ -342,7 +342,7 @@ Adding a language is a configuration change, not a code change. If your communit
 - **Does not give the bot read-access to anything outside its own chats.** The bot can't see other communities' data.
 - **Does not require community members to have wallets, install apps, or know what blockchain is.**
 - **Does not make decisions for the community.** It captures decisions the community made; it never proposes or vetoes.
-- **Does not custody money.** PRUEBA is an attestation protocol, not a payment processor. Communities can layer payment systems on top (see Confetti integration on the [pitch deck](/pitch-deck)), but PRUEBA itself doesn't move funds.
+- **Does not custody money.** PRUEBA is an attestation protocol, not a payment processor. Communities can layer payment systems on top, but PRUEBA itself doesn't move funds.
 - **Does not lock a community in.** All metadata is on IPFS (open standard), all attestations are on Base (public chain). A community can walk away with their entire record at any time, with zero permission from anyone.
 
 ---
@@ -362,7 +362,7 @@ The deliberate split: **personal chat content is private; signals the community 
 
 ## Roadmap snapshot
 
-Short version. Full detail in the [pitch deck](/pitch-deck).
+Short version.
 
 - **Q3 2026**: Richer dashboard analytics (cumulative participant-hours, decision-impact tracking). Resolver contracts on Base to enforce schema validity on-chain. First version of the Confetti extension that reads PRUEBA attestation history for participatory funding.
 - **Q4 2026**: Onboard a second pilot community. Pilot a Confetti contest using PRUEBA data. Deeper poidh collaboration for casual proof-of-action submissions.
